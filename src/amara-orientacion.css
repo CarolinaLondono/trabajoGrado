@@ -1,0 +1,98 @@
+/* AMARA — diseño aprobado para el encabezado de resultados de orientación.
+   Importar en App.tsx: import './amara-orientacion.css'
+   No cambia la lógica ni afecta a otras tarjetas de la aplicación.
+*/
+.guide-page .result-hero {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  margin-bottom: 14px;
+  padding: 24px 22px 29px;
+  border: 1.5px solid #FABDD8;
+  border-radius: 24px;
+  background: #FFFCFE;
+  color: #302B30;
+  box-shadow: 0 3px 12px rgba(120, 80, 96, .035);
+}
+
+/* Dos formas decorativas de colores planos, sin degradado */
+.guide-page .result-hero::before,
+.guide-page .result-hero::after {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  pointer-events: none;
+  border-radius: 50%;
+}
+.guide-page .result-hero::before {
+  width: 167px;
+  height: 158px;
+  right: -71px;
+  bottom: -102px;
+  background: #FFE9F7;
+}
+.guide-page .result-hero::after {
+  width: 126px;
+  height: 125px;
+  right: -63px;
+  bottom: -91px;
+  background: #FCE0ED;
+}
+
+/* Círculo que contiene el escudo con corazón */
+.guide-page .result-hero > span {
+  display: grid;
+  place-items: center;
+  width: 64px;
+  height: 64px;
+  margin: 0 0 15px;
+  border-radius: 50%;
+  background: #FFE9F7;
+  color: #D7437C;
+}
+.guide-page .result-hero > span > svg {
+  display: none;
+}
+.guide-page .result-hero > span::after {
+  content: '';
+  display: block;
+  width: 41px;
+  height: 41px;
+  background: url('./assets/escudo-corazon.svg') center / contain no-repeat;
+}
+
+.guide-page .result-hero > small {
+  display: block;
+  margin: 0 0 9px;
+  color: #D7437C;
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 1px;
+  line-height: 1.35;
+  opacity: 1;
+}
+.guide-page .result-hero > h1 {
+  margin: 0 0 12px;
+  color: #302B30;
+  font-family: 'SF Pro Display', 'SF Pro Text', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  font-size: clamp(20px, 5.3vw, 23px);
+  font-weight: 500;
+  letter-spacing: -.45px;
+  line-height: 1.22;
+}
+.guide-page .result-hero > p {
+  position: relative;
+  z-index: 1;
+  max-width: 35ch;
+  margin: 0;
+  color: #746C73;
+  font-size: 13px;
+  font-weight: 400;
+  line-height: 1.5;
+  opacity: 1;
+}
+@media (max-width: 355px) {
+  .guide-page .result-hero { padding: 20px 18px 25px; }
+  .guide-page .result-hero > h1 { font-size: 20px; }
+  .guide-page .result-hero > p { font-size: 12.5px; }
+}

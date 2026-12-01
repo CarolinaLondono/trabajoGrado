@@ -1,0 +1,271 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="color-scheme" content="light" />
+  <title>AMARA · Vista previa en iPhone</title>
+  <style>
+    :root {
+      font-family: 'SF Pro Text', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      color: #302B30;
+      background: #F5EBF0;
+      font-synthesis: none;
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body { margin: 0; min-width: 250px; min-height: 100%; }
+    body { min-height: 100dvh; }
+    .preview {
+      display: grid;
+      grid-template-rows: auto minmax(0, 1fr) auto;
+      min-height: 100dvh;
+      gap: 10px;
+      padding: 18px 24px 14px;
+      background:
+        radial-gradient(ellipse 480px 440px at 12% 14%, rgba(250,189,216,.31), transparent 75%),
+        radial-gradient(ellipse 560px 520px at 92% 90%, rgba(255,233,247,.9), transparent 75%),
+        #F5EBF0;
+      transition: background .3s ease;
+    }
+    .preview[data-theme="dark"] {
+      color: #FAF6F8;
+      background:
+        radial-gradient(ellipse 490px 440px at 20% 10%, #393039, transparent 85%),
+        #201E24;
+    }
+    .preview-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      width: 100%;
+      max-width: 1050px;
+      margin-inline: auto;
+    }
+    .preview-brand { display: flex; flex-direction: column; gap: 4px; }
+    .preview-brand strong { font-size: 17px; font-weight: 600; letter-spacing: .06em; }
+    .preview-brand span { color: #746C73; font-size: 12px; }
+    .preview[data-theme="dark"] .preview-brand span { color: #E8D7E0; }
+    .preview-actions { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; }
+    .preview-actions button, .preview-actions a {
+      display: inline-flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 37px;
+      padding: 8px 12px;
+      color: #302B30;
+      border: 1px solid #EDD9E3;
+      background: rgba(255,255,255,.8);
+      border-radius: 10px;
+      font-family: inherit;
+      font-size: 12px;
+      text-decoration: none;
+      cursor: pointer;
+    }
+    .preview-actions button:hover, .preview-actions a:hover { background: #FFE9F7; }
+    .preview-actions :focus-visible { outline: 3px solid #D7437C; outline-offset: 3px; }
+    .presentation-area { display: flex; align-items: center; justify-content: center; min-height: 0; }
+    /* La escala solo modifica el marco exterior. El iframe sigue teniendo
+       su propio viewport móvil: position:fixed y los modales quedan dentro. */
+    .phone-stage { position: relative; flex: none; width: 430px; height: 916px; }
+    .phone-device {
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 430px;
+      height: 916px;
+      border: 3px solid #5C5960;
+      border-radius: 61px;
+      background: linear-gradient(105deg,#79747B 0%,#262329 12%,#0C0B0E 50%,#38343B 92%,#858087 100%);
+      padding: 9px;
+      box-shadow: 0 24px 55px rgba(43,29,39,.24), 0 6px 14px rgba(43,29,39,.12), inset 0 0 0 1px rgba(255,255,255,.32);
+      transform-origin: top left;
+    }
+    .device-screen {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      border-radius: 48px;
+      background: #FFF9F4;
+      isolation: isolate;
+    }
+    .device-screen iframe {
+      position: absolute;
+      top: 45px;
+      left: 0;
+      width: 100%;
+      height: calc(100% - 62px);
+      display: block;
+      margin: 0;
+      padding: 0;
+      border: 0;
+      background: #FFF9F4;
+    }
+    .status-area {
+      position: absolute;
+      z-index: 2;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 45px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 0 26px;
+      background: #FFF9F4;
+      pointer-events: none;
+      user-select: none;
+      color: #28242A;
+    }
+    .status-clock { font-size: 16px; font-weight: 600; font-variant-numeric: tabular-nums; }
+    .dynamic-island {
+      position: absolute;
+      left: 50%;
+      top: 7px;
+      width: 116px;
+      height: 31px;
+      background: #09090A;
+      border-radius: 50px;
+      transform: translateX(-50%);
+      box-shadow: inset 0 0 0 1px rgba(255,255,255,.07);
+    }
+    .dynamic-island::after {
+      content: '';
+      position: absolute;
+      top: 12px;
+      right: 13px;
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #181D28;
+      box-shadow: 0 0 0 1px #343744;
+    }
+    .status-icons { display: flex; align-items: center; gap: 6px; }
+    .status-icons svg { display: block; width: 19px; height: 16px; }
+    .battery {
+      position: relative;
+      display: grid;
+      place-items: center;
+      width: 29px;
+      height: 14px;
+      border: 1.5px solid #28242A;
+      border-radius: 5px;
+      font-weight: 700;
+      font-size: 9px;
+      line-height: 1;
+    }
+    .battery::after { content: ''; position: absolute; right: -4px; width: 2px; height: 5px; border-radius: 0 2px 2px 0; background: #28242A; }
+    .home-bar {
+      position: absolute;
+      z-index: 2;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 17px;
+      display: grid;
+      place-items: center;
+      background: #FFF9F4;
+      pointer-events: none;
+    }
+    .home-bar::after { content: ''; width: 126px; height: 5px; border-radius: 10px; background: #1D1A20; }
+    .side-btn { position: absolute; width: 4px; border-radius: 5px 0 0 5px; background: #4E4A51; }
+    .side-btn.silent { left: -6px; top: 148px; height: 34px; }
+    .side-btn.vol1 { left: -6px; top: 204px; height: 60px; }
+    .side-btn.vol2 { left: -6px; top: 279px; height: 60px; }
+    .side-btn.power { right: -6px; top: 235px; height: 88px; border-radius: 0 5px 5px 0; }
+    .preview-foot { margin: 0; text-align: center; font-size: 11px; color: #766A73; }
+    .preview[data-theme="dark"] .preview-foot { color: #D5C3CD; }
+    @media (max-width: 700px) {
+      .preview { display: block; padding: 0; background: #FFF9F4; }
+      .preview-bar, .preview-foot { display: none; }
+      .presentation-area { display: block; }
+      .phone-stage { position: fixed; inset: 0; width: 100vw !important; height: 100dvh !important; }
+      .phone-device { position: fixed; inset: 0; width: 100vw; height: 100dvh; padding: 0; border: 0; border-radius: 0; transform: none !important; background: transparent; box-shadow: none; }
+      .device-screen { width: 100%; height: 100%; border-radius: 0; }
+      .status-area, .home-bar, .side-btn { display: none; }
+      .device-screen iframe { inset: 0; width: 100%; height: 100%; }
+    }
+    @media (prefers-reduced-motion: reduce) { .preview { transition: none; } }
+  </style>
+</head>
+<body>
+  <main class="preview" id="preview" data-theme="light">
+    <header class="preview-bar" id="previewBar">
+      <div class="preview-brand"><strong>AMARA</strong><span>Vista de presentación · iPhone estilo Pro Max (conceptual)</span></div>
+      <div class="preview-actions">
+        <button type="button" id="backgroundToggle" aria-pressed="false">Fondo oscuro</button>
+        <a href="./" target="_blank" rel="noopener noreferrer">Abrir AMARA sin marco</a>
+      </div>
+    </header>
+    <section class="presentation-area" aria-label="Simulación visual de AMARA en un iPhone">
+      <div class="phone-stage" id="phoneStage">
+        <div class="phone-device" id="phoneDevice">
+          <div class="side-btn silent" aria-hidden="true"></div>
+          <div class="side-btn vol1" aria-hidden="true"></div>
+          <div class="side-btn vol2" aria-hidden="true"></div>
+          <div class="side-btn power" aria-hidden="true"></div>
+          <div class="device-screen">
+            <!-- Misma aplicación existente. No se duplica ni se modifica App.tsx. -->
+            <iframe
+              title="AMARA · aplicación interactiva"
+              src="./"
+              loading="eager"
+              allow="camera; microphone; geolocation; clipboard-write"
+            ></iframe>
+            <div class="status-area" aria-hidden="true">
+              <span class="status-clock">9:41</span>
+              <div class="dynamic-island"></div>
+              <div class="status-icons">
+                <svg viewBox="0 0 24 20" aria-hidden="true"><rect x="1" y="13" width="4" height="7" rx="1" fill="currentColor"/><rect x="7" y="10" width="4" height="10" rx="1" fill="currentColor"/><rect x="13" y="6" width="4" height="14" rx="1" fill="currentColor"/><rect x="19" y="2" width="4" height="18" rx="1" fill="currentColor"/></svg>
+                <svg viewBox="0 0 24 20" aria-hidden="true"><path d="M2 7Q12 -1 22 7M6 11Q12 6 18 11M10 15Q12 13 14 15" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" fill="none"/><circle cx="12" cy="18" r="1.2" fill="currentColor"/></svg>
+                <span class="battery">70</span>
+              </div>
+            </div>
+            <div class="home-bar" aria-hidden="true"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+    <p class="preview-foot" id="previewFoot">La aplicación sigue siendo interactiva. Desplázate dentro de la pantalla del teléfono.</p>
+  </main>
+  <script>
+    (() => {
+      const preview = document.getElementById('preview');
+      const stage = document.getElementById('phoneStage');
+      const device = document.getElementById('phoneDevice');
+      const bar = document.getElementById('previewBar');
+      const foot = document.getElementById('previewFoot');
+      const toggle = document.getElementById('backgroundToggle');
+      const PHONE_WIDTH = 430;
+      const PHONE_HEIGHT = 916;
+      function fit() {
+        if (window.matchMedia('(max-width: 700px)').matches) {
+          stage.style.width = '';
+          stage.style.height = '';
+          device.style.transform = '';
+          return;
+        }
+        const margin = 42;
+        const roomWidth = Math.max(1, window.innerWidth - margin);
+        const roomHeight = Math.max(1, window.innerHeight - bar.getBoundingClientRect().height - foot.getBoundingClientRect().height - 68);
+        const scale = Math.min(1, roomWidth / PHONE_WIDTH, roomHeight / PHONE_HEIGHT);
+        stage.style.width = `${PHONE_WIDTH * scale}px`;
+        stage.style.height = `${PHONE_HEIGHT * scale}px`;
+        device.style.transform = `scale(${scale})`;
+      }
+      toggle.addEventListener('click', () => {
+        const dark = preview.dataset.theme !== 'dark';
+        preview.dataset.theme = dark ? 'dark' : 'light';
+        toggle.textContent = dark ? 'Fondo claro' : 'Fondo oscuro';
+        toggle.setAttribute('aria-pressed', String(dark));
+        fit();
+      });
+      window.addEventListener('resize', fit);
+      window.addEventListener('orientationchange', fit);
+      fit();
+    })();
+  </script>
+</body>
+</html>

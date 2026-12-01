@@ -1,0 +1,130 @@
+/* AMARA · Selector de EPS — rosa pastel, sin degradados, sin menú nativo */
+.amara-auth .eps-field {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  min-width: 0;
+  font-family: 'SF Pro Text', 'SF Pro Display', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+}
+.amara-auth .eps-label {
+  color: #302B30;
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 1.35;
+}
+.amara-auth .eps-trigger {
+  display: flex;
+  width: 100%;
+  min-height: 52px;
+  align-items: center;
+  gap: 11px;
+  padding: 10px 13px;
+  border: 1.5px solid #FABDD8;
+  border-radius: 14px;
+  background: #FFFCFD;
+  color: #302B30;
+  text-align: left;
+  box-shadow: none;
+  transition: background .2s ease, border-color .2s ease, box-shadow .2s ease;
+  cursor: pointer;
+}
+.amara-auth .eps-trigger:hover { background: #FFF7FB; }
+.amara-auth .eps-trigger.is-open,
+.amara-auth .eps-trigger:focus-visible {
+  border-color: #D7437C;
+  box-shadow: 0 0 0 3px #FFE9F7;
+  outline: none;
+}
+.amara-auth .eps-leading-icon {
+  display: grid;
+  place-items: center;
+  width: 27px;
+  height: 27px;
+  color: #D7437C;
+  flex-shrink: 0;
+}
+.amara-auth .eps-value {
+  flex: 1;
+  min-width: 0;
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 1.35;
+  overflow-wrap: anywhere;
+  color: #302B30;
+}
+.amara-auth .eps-placeholder { color: #746C73; }
+.amara-auth .eps-arrow {
+  display: grid;
+  place-items: center;
+  color: #D7437C;
+  flex-shrink: 0;
+  transform: rotate(90deg);
+  transition: transform .2s ease;
+}
+.amara-auth .eps-trigger.is-open .eps-arrow { transform: rotate(-90deg); }
+.amara-auth .eps-options {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  width: 100%;
+  max-height: min(310px, 42dvh);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  margin-top: 2px;
+  padding: 8px;
+  border: 1px solid #F6C8DE;
+  border-radius: 17px;
+  background: #FFFFFF;
+  box-shadow: 0 12px 26px rgba(91, 40, 65, .10);
+  scrollbar-color: #FABDD8 transparent;
+  scrollbar-width: thin;
+  animation: amara-eps-open .2s ease both;
+}
+.amara-auth .eps-option {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  min-height: 44px;
+  padding: 7px 10px;
+  border: none;
+  border-radius: 11px;
+  background: #FFFFFF;
+  color: #302B30;
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 1.35;
+  text-align: left;
+  cursor: pointer;
+}
+.amara-auth .eps-option:hover,
+.amara-auth .eps-option:focus-visible { background: #FFF4FA; outline: none; }
+.amara-auth .eps-option.is-selected { background: #FFE9F7; }
+.amara-auth .eps-option-icon {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 32px;
+  height: 32px;
+  border-radius: 9px;
+  background: #FCE0ED;
+  color: #D7437C;
+}
+.amara-auth .eps-option-text { flex: 1; min-width: 0; }
+.amara-auth .eps-option > svg { flex-shrink: 0; color: #D7437C; }
+.amara-auth .eps-field.has-error .eps-trigger { border-color: #BF466B; }
+.amara-auth .eps-error { color: #B73F65; font-size: 12px; line-height: 1.35; font-weight: 400; }
+@keyframes amara-eps-open {
+  from { opacity: 0; transform: translateY(-5px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@media (max-width: 360px) {
+  .amara-auth .eps-options { max-height: min(230px, 36dvh); }
+  .amara-auth .eps-option { min-height: 43px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .amara-auth .eps-options { animation: none; }
+  .amara-auth .eps-arrow, .amara-auth .eps-trigger { transition: none; }
+}

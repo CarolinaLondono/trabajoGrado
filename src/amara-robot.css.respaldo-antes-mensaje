@@ -1,0 +1,47 @@
+/* AMARA · Robot flotante aprobado. No cambia otras pantallas o estilos. */
+/* Estos estilos se aplican al botón de orientación ya existente en App.tsx */
+.app-shell .ai-fab {
+  left: auto !important;
+  right: max(12px, calc((100vw - 650px) / 2 + 12px)) !important;
+  bottom: 96px !important;
+  width: 76px !important;
+  height: 76px !important;
+  padding: 0 !important;
+  border: 0 !important;
+  background: transparent !important;
+  filter: drop-shadow(0 5px 7px rgba(179, 86, 114, .24)) !important;
+  transition: filter .2s ease !important;
+}
+
+/* Imagen nueva, sin globo de texto */
+.app-shell .ai-fab .ai-orb {
+  display: block !important;
+  position: absolute !important;
+  inset: 0 !important;
+  right: 0 !important;
+  bottom: 0 !important;
+  width: 100% !important;
+  height: 100% !important;
+  transform: none !important;
+  overflow: visible !important;
+  border: 0 !important;
+  border-radius: 50% !important;
+  background: url('./assets/amara-robot-sin-mensaje.png') center / contain no-repeat !important;
+  box-shadow: none !important;
+  transition: transform .22s ease !important;
+}
+/* Apagar el robot anterior compuesto en CSS y sus imágenes de hover */
+.app-shell .ai-fab .ai-orb > * { display: none !important; }
+.app-shell .ai-fab .ai-bubble { display: none !important; }
+
+.app-shell .ai-fab:hover .ai-orb,
+.app-shell .ai-fab:focus-visible .ai-orb { transform: scale(1.06) !important; }
+.app-shell .ai-fab:active .ai-orb { transform: scale(.96) !important; }
+.app-shell .ai-fab:focus-visible { outline: 2px solid #D7437C !important; outline-offset: 4px; border-radius: 50%; }
+
+@media (max-width: 359px) {
+  .app-shell .ai-fab { width: 68px !important; height: 68px !important; bottom: 92px !important; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .app-shell .ai-fab .ai-orb { transition: none !important; }
+}

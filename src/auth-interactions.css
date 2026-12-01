@@ -1,0 +1,365 @@
+/* ================================================================
+   AMARA · Identidad oficial y autenticación interactiva
+   Estilos exclusivos del acceso; no modifica Inicio, SOS o Mapa.
+   Logo original suministrado por el proyecto.
+   ================================================================ */
+.amara-auth.auth-page {
+  --am-ink: #302B30;
+  --am-muted: #746C73;
+  --am-rose: #D7437C;       /* Acciones: contraste adecuado */
+  --am-blush: #FABDD8;      /* Rosa pastel aprobado */
+  --am-light: #FFE9F7;      /* Rosa muy claro aprobado */
+  --am-soft: #FCE0ED;       /* Rosa claro aprobado */
+  --am-cream: #FFF9F4;
+  box-sizing: border-box;
+  min-height: 100dvh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: max(18px, env(safe-area-inset-top)) 12px 28px;
+  background:
+    radial-gradient(ellipse 350px 270px at 95% 3%, #FFE9F7 0%, transparent 80%),
+    radial-gradient(ellipse 285px 310px at 0% 94%, #FCE0ED88 0%, transparent 80%),
+    var(--am-cream);
+  color: var(--am-ink);
+  font-family: 'SF Pro Text','SF Pro Display',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;
+}
+.amara-auth *, .amara-auth *::before, .amara-auth *::after { box-sizing: border-box; }
+.amara-auth .auth-shell {
+  width: min(100%, 440px);
+  min-width: 0;
+  overflow: hidden;
+  border-radius: 26px;
+  background: rgba(255,255,255,.94);
+  border: 1px solid #FFF;
+  box-shadow: 0 18px 44px rgba(95,57,70,.085);
+}
+.amara-auth .auth-brand.amara-auth-brand {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  min-height: 225px;
+  padding: 21px 22px 23px;
+  margin: 0;
+  overflow: hidden;
+  background: linear-gradient(145deg,#FFFDFE 15%,#FFF0F7 80%,#FCE0ED 100%);
+  border-radius: 0 0 36px 36px;
+}
+.amara-auth .amara-auth-brand::before {
+  position: absolute;
+  z-index: -1;
+  content: '';
+  width: 220px;
+  height: 150px;
+  top: -99px;
+  left: -100px;
+  border-radius: 50%;
+  background: #FABDD875;
+}
+.amara-auth .amara-auth-brand::after {
+  position: absolute;
+  z-index: -1;
+  content: '';
+  width: 165px;
+  height: 125px;
+  bottom: -93px;
+  right: -65px;
+  border-radius: 50%;
+  background: #FABDD870;
+}
+.amara-auth .amara-brand-lockup {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+}
+.amara-auth .amara-logo-symbol {
+  display: block;
+  width: 96px;
+  height: 99px;
+  object-fit: contain;
+  -webkit-user-drag: none;
+  user-select: none;
+}
+.amara-auth .amara-logo-name {
+  display: block;
+  width: 150px;
+  height: 34px;
+  object-fit: contain;
+  -webkit-user-drag: none;
+  user-select: none;
+}
+.amara-auth .amara-auth-brand > p {
+  width: min(100%, 278px);
+  margin: 9px 0 0;
+  font-size: 12px;
+  line-height: 1.42;
+  font-weight: 400;
+  color: var(--am-muted);
+  text-align: center;
+}
+.amara-auth .auth-card {
+  width: 100%;
+  margin: 0;
+  padding: 23px 26px 23px;
+  border: none;
+  border-radius: 0;
+  background: #FFFFFF;
+  box-shadow: none;
+}
+.amara-auth .auth-card > .eyebrow {
+  display: block;
+  margin-bottom: 7px;
+  color: var(--am-rose);
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: 1.1px;
+}
+.amara-auth .auth-card h1 {
+  margin: 5px 0 7px;
+  color: var(--am-ink);
+  font-family: 'SF Pro Display','SF Pro Text',-apple-system,'Segoe UI',sans-serif;
+  font-size: clamp(25px, 6.9vw, 30px);
+  font-weight: 400;
+  line-height: 1.13;
+  letter-spacing: -.65px;
+}
+.amara-auth .auth-lead {
+  margin: 0 0 20px;
+  color: var(--am-muted);
+  font-size: 13px;
+  font-weight: 400;
+  line-height: 1.48;
+}
+.amara-auth .auth-form { display: grid; gap: 14px; }
+.amara-auth .auth-field { display: flex; flex-direction: column; gap: 6px; }
+.amara-auth .auth-label {
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 1.3;
+  color: var(--am-ink);
+}
+.amara-auth .auth-control {
+  min-height: 51px;
+  height: auto;
+  padding: 0 13px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  border: 1.25px solid #EDE3E8;
+  border-radius: 14px;
+  color: #C36A94;
+  background: #FFFBFC;
+  transition: border-color .2s, background .2s, box-shadow .2s;
+}
+.amara-auth .auth-control:focus-within {
+  border-color: #DC74A1;
+  background: #FFF;
+  box-shadow: 0 0 0 3px rgba(250,189,216,.3);
+}
+.amara-auth .auth-field.has-error .auth-control {
+  border-color: #C75B79;
+  background: #FFF8FA;
+}
+.amara-auth .auth-control svg { flex: none; stroke-width: 1.7px; }
+.amara-auth .auth-control input,
+.amara-auth .auth-control select {
+  flex: 1;
+  min-width: 0;
+  min-height: 50px;
+  height: 100%;
+  outline: none;
+  border: 0;
+  background: transparent;
+  color: var(--am-ink);
+  font-size: 14px;
+  font-weight: 400;
+  letter-spacing: 0;
+}
+.amara-auth .auth-control input::placeholder { color: #A99BA2; font-weight: 400; }
+.amara-auth .auth-prefix { color: var(--am-ink); font-weight: 500; font-size: 13px; }
+.amara-auth .auth-toggle { display: grid; place-items: center; flex: none; color: var(--am-muted); }
+.amara-auth .auth-row { display: flex; justify-content: flex-end; margin-top: -3px; }
+.amara-auth .auth-link {
+  font-size: 13px;
+  font-weight: 500;
+  color: #C73675;
+  text-decoration: none;
+}
+.amara-auth .auth-link:hover { text-decoration: underline; text-underline-offset: 3px; }
+.amara-auth .auth-link:focus-visible,
+.amara-auth button:focus-visible {
+  outline: 2px solid #C73675;
+  outline-offset: 3px;
+}
+.amara-auth .auth-card .primary-button {
+  min-height: 52px;
+  border: 0;
+  border-radius: 15px;
+  background: linear-gradient(105deg,#E88BA7,#D7437C);
+  box-shadow: 0 7px 16px rgba(215,67,124,.16);
+  color: #FFF;
+  font-size: 14px;
+  font-weight: 500;
+  transition: transform .18s ease, box-shadow .18s ease;
+}
+.amara-auth .auth-card .primary-button:active { transform: scale(.984); box-shadow: 0 4px 8px rgba(215,67,124,.13); }
+.amara-auth .auth-card .primary-button:disabled { opacity: .6; cursor: wait; }
+.amara-auth .auth-actions { display: flex; gap: 10px; margin-top: 9px; }
+.amara-auth .auth-actions .primary-button { flex: 1; }
+.amara-auth .auth-actions .back-button { min-height: 52px; padding-inline: 14px; font-size: 13px; font-weight: 400; }
+.amara-auth .auth-switch { margin: 23px 0 0; color: var(--am-muted); font-size: 13px; line-height: 1.5; }
+.amara-auth .auth-demo {
+  padding: 11px 10px;
+  margin: 21px 0 0;
+  border: 1px solid #F6E9EF;
+  border-radius: 12px;
+  background: #FFF7FA;
+  color: #746C73;
+  font-size: 11px;
+  font-weight: 400;
+  line-height: 1.5;
+  text-align: center;
+}
+.amara-auth .auth-demo b { font-weight: 500; }
+.amara-auth .auth-legal {
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 7px;
+  padding: 0 18px 18px;
+  margin: 0;
+  font-size: 11px;
+  font-weight: 400;
+  line-height: 1.45;
+  color: var(--am-muted);
+  text-align: center;
+}
+.amara-auth .auth-legal svg { flex: none; margin-top: 1px; color: var(--am-rose); }
+.amara-auth .auth-error, .amara-auth .auth-alert { color: #A82A51; font-size: 12px; font-weight: 400; line-height: 1.4; }
+.amara-auth .auth-hint { font-size: 12px; font-weight: 400; }
+.amara-auth .auth-note { color: var(--am-muted); background: #FFF4F8; border: 1px solid #F4E3E9; }
+.amara-auth .auth-note svg { flex: none; color: var(--am-rose); }
+.amara-auth .auth-note strong { color: var(--am-ink); font-size: 13px; font-weight: 500; }
+.amara-auth .auth-note small { color: var(--am-muted); font-size: 12px; font-weight: 400; line-height: 1.45; }
+.amara-auth .auth-consent label { font-size: 12.5px; line-height: 1.48; font-weight: 400; }
+.amara-auth .auth-consent input { accent-color: #D7437C; }
+.amara-auth .auth-sent { padding-top: 35px; }
+.amara-auth .auth-sent .sent-icon { background: linear-gradient(125deg,#FABDD8,#D7437C); color: #FFF; }
+.amara-auth .progress-head { color: var(--am-muted); font-size: 12px; }
+.amara-auth .progress-head b { font-weight: 500; color: var(--am-rose); }
+.amara-auth .progress-bar { height: 5px; background: #F7E8EF; margin-bottom: 22px; }
+.amara-auth .progress-bar i { background: linear-gradient(90deg,#FABDD8,#D7437C); }
+.amara-auth .strength small { font-weight: 400; font-size: 12px; }
+.amara-auth .pin-field { font-weight: 500; font-size: 19px !important; }
+.amara-auth .btn-spinner { border-top-color: #FFF; }
+
+/* Transiciones al elegir registro, inicio o recuperación */
+.amara-auth .amara-view-enter { animation: amara-enter .43s cubic-bezier(.18,.72,.25,1) both; }
+.amara-auth .amara-step-enter { animation: amara-step .38s cubic-bezier(.18,.72,.25,1) both; }
+@keyframes amara-enter {
+  from { opacity: .4; transform: translateY(14px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes amara-step {
+  from { opacity: .35; transform: translateX(14px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+
+/* Animación de entrada/cierre, conservando logo oficial */
+.amara-auth .amara-splash {
+  position: fixed;
+  z-index: 1000;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  padding: 24px;
+  background: radial-gradient(circle at 50% 42%, #FFF 0%,#FFF9F4 54%,#FFE9F7 100%);
+  animation: amara-splash-show .24s ease both;
+}
+.amara-auth .amara-splash-inner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  text-align: center;
+}
+.amara-auth .amara-brand-lockup-splash { gap: 8px; }
+.amara-auth .amara-brand-lockup-splash .amara-logo-symbol {
+  width: 174px;
+  height: 179px;
+  animation: amara-symbol-arrive .85s cubic-bezier(.17,.8,.25,1) both;
+}
+.amara-auth .amara-brand-lockup-splash .amara-logo-name {
+  width: 221px;
+  height: 46px;
+  animation: amara-wordmark-arrive .5s .25s both;
+}
+.amara-auth .amara-splash-inner p {
+  width: min(100%, 290px);
+  margin: 0;
+  color: var(--am-muted);
+  font-size: 14px;
+  line-height: 1.5;
+  animation: amara-wordmark-arrive .5s .38s both;
+}
+@keyframes amara-splash-show { from { opacity: 0; } to { opacity: 1; } }
+@keyframes amara-symbol-arrive {
+  from { opacity: 0; transform: translateY(25px) scale(.83); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+@keyframes amara-wordmark-arrive {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@media (min-width: 720px) {
+  .amara-auth.auth-page { align-items: center; padding: 30px; }
+}
+@media (max-width: 360px) {
+  .amara-auth.auth-page { padding-inline: 7px; }
+  .amara-auth .auth-shell { border-radius: 20px; }
+  .amara-auth .auth-brand.amara-auth-brand { min-height: 197px; padding-top: 15px; padding-bottom: 16px; }
+  .amara-auth .auth-card { padding: 20px 18px; }
+  .amara-auth .amara-logo-symbol { width: 78px; height: 85px; }
+  .amara-auth .amara-logo-name { width: 132px; height: 29px; }
+  .amara-auth .auth-card h1 { font-size: 25px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .amara-auth .amara-view-enter,
+  .amara-auth .amara-step-enter,
+  .amara-auth .amara-splash,
+  .amara-auth .amara-splash-inner p,
+  .amara-auth .amara-brand-lockup-splash .amara-logo-symbol,
+  .amara-auth .amara-brand-lockup-splash .amara-logo-name { animation: none !important; transition: none !important; }
+}
+/* Título de bienvenida del login */
+.amara-auth .auth-card > .eyebrow.login-eyebrow {
+  font-size: 18px;
+  font-weight: 500;
+  letter-spacing: 1px;
+  margin-bottom: 12px;
+}
+.amara-auth .auth-card h1.login-title {
+  margin-bottom: 20px;
+}
+
+/* Centrar el login en la pantalla */
+.amara-auth.auth-page {
+  min-height: 100dvh;
+  justify-content: center;
+  align-items: center;
+  padding: 20px 12px;
+}
+
+/* Evitar recortes en pantallas bajitas */
+@media (max-height: 650px) {
+  .amara-auth.auth-page {
+    align-items: flex-start;
+  }
+}
